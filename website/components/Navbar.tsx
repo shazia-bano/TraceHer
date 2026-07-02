@@ -1,51 +1,109 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import toast from "react-hot-toast";
 
 export default function Navbar() {
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const sections = [
+      "home",
+      "about",
+      "features",
+      "resources",
+      "team",
+      "contact",
+    ];
+
+    const handleScroll = () => {
+      let current = "home";
+
+      sections.forEach((section) => {
+        const element = document.getElementById(section);
+
+        if (element) {
+          const top = element.offsetTop - 120;
+
+          if (window.scrollY >= top) {
+            current = section;
+          }
+        }
+      });
+
+      setActiveSection(current);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navLink = (id: string, label: string) => (
+    <li>
+      <a
+        href={`#${id}`}
+        className={`transition duration-300 ${
+          activeSection === id
+            ? "text-pink-600 font-semibold"
+            : "text-gray-700 hover:text-pink-600"
+        }`}
+      >
+        {label}
+      </a>
+    </li>
+  );
+
   return (
-    <nav className="w-full bg-white shadow-md">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-4">
+    <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-4">
 
         {/* Logo */}
-        <div className="text-3xl font-bold">
-          <span className="text-pink-600">Trace</span>
-          <span className="text-purple-900">Her</span>
-        </div>
+        <Link href="#home" className="flex items-center gap-3">
 
-        {/* Menu */}
-        <ul className="hidden md:flex items-center gap-8 text-gray-700 font-medium">
+          <Image
+            src="/images/logo.png"
+            alt="TraceHer Logo"
+            width={52}
+            height={52}
+            className="rounded-xl"
+            priority
+          />
 
-          <li>
-            <Link href="/">Home</Link>
-          </li>
+          <div>
+            <h1 className="text-2xl font-bold">
+              <span className="text-pink-600">Trace</span>
+              <span className="text-purple-900">Her</span>
+            </h1>
 
-          <li>
-            <Link href="/features">Features</Link>
-          </li>
+            <p className="text-xs text-gray-500">
+              Where Safety Meets Intelligence
+            </p>
+          </div>
 
-          <li>
-            <Link href="/resources">Resources</Link>
-          </li>
+        </Link>
 
-          <li>
-            <Link href="/about">About</Link>
-          </li>
-
-          <li>
-            <Link href="/team">Team</Link>
-          </li>
-
-          <li>
-            <Link href="/contact">Contact</Link>
-          </li>
-
+        {/* Navigation */}
+        <ul className="hidden lg:flex items-center gap-8 text-[15px] font-medium">
+          {navLink("home", "Home")}
+          {navLink("about", "About")}
+          {navLink("features", "Features")}
+          {navLink("resources", "Resources")}
+          {navLink("team", "Team")}
+          {navLink("contact", "Contact")}
         </ul>
 
-        {/* Button */}
-        <button className="bg-pink-600 hover:bg-pink-700 text-white px-5 py-2 rounded-full">
-          Download App
-        </button>
+        {/* Download Button */}
+        <button
+  onClick={() =>
+    toast.success("📱 TraceHer App Coming Soon!")
+     }
+  className="rounded-full bg-gradient-to-r from-pink-600 to-purple-700 px-7 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
+>
+     Download App
+    </button>
 
       </div>
     </nav>
