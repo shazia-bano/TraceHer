@@ -65,27 +65,54 @@ export default function Contact() {
           {/* Right Side */}
           <div className="rounded-3xl bg-white p-8 shadow-lg">
 
-            <input
-              type="text"
-              placeholder="Your Name"
-             className="mb-5 w-full rounded-xl border border-gray-300 p-4 text-black placeholder:text-gray-500 outline-none transition focus:border-pink-500"
-            />
+            <form
+              action="https://formsubmit.co/traceher.app@gmail.com"
+              method="POST"
+            >
+              {/* Hidden Fields */}
+              <input type="hidden" name="_captcha" value="false" />
+              <input
+                type="hidden"
+                name="_subject"
+                value="New Contact Form Submission - TraceHer"
+              />
+              <input
+                type="hidden"
+                name="_next"
+                value="https://thankyou.page/"
+              />
 
-            <input
-              type="email"
-              placeholder="Your Email"
-             className="mb-5 w-full rounded-xl border border-gray-300 p-4 text-black placeholder:text-gray-500 outline-none transition focus:border-pink-500"
-            />
+              <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required
+                className="mb-5 w-full rounded-xl border border-gray-300 p-4 text-black placeholder:text-gray-500 outline-none transition focus:border-pink-500"
+              />
 
-            <textarea
-              rows={5}
-              placeholder="Your Message"
-              className="mb-5 w-full rounded-xl border border-gray-300 p-4 text-black placeholder:text-gray-500 outline-none transition focus:border-pink-500"
-            ></textarea>
+              <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+                className="mb-5 w-full rounded-xl border border-gray-300 p-4 text-black placeholder:text-gray-500 outline-none transition focus:border-pink-500"
+              />
 
-            <button className="w-full rounded-xl bg-pink-600 py-4 font-semibold text-white transition hover:bg-pink-700">
-              Send Message
-            </button>
+              <textarea
+                name="message"
+                rows={5}
+                placeholder="Your Message"
+                required
+                className="mb-5 w-full rounded-xl border border-gray-300 p-4 text-black placeholder:text-gray-500 outline-none transition focus:border-pink-500"
+              ></textarea>
+
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-pink-600 py-4 font-semibold text-white transition hover:bg-pink-700"
+              >
+                Send Message
+              </button>
+            </form>
 
           </div>
 

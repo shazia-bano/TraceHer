@@ -13,8 +13,8 @@ import {
 export default function Hero() {
   return (
     <section
-    id="home"
-    className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-white to-purple-50">
+      id="home"
+      className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-white to-purple-50">
 
       {/* Background Blur */}
       <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-pink-300/30 blur-3xl"></div>
@@ -23,12 +23,12 @@ export default function Hero() {
       <div className="relative mx-auto grid min-h-[90vh] max-w-7xl items-center gap-16 px-6 py-16 lg:grid-cols-2">
 
         {/* LEFT */}
-
         <motion.div
-          initial={{ opacity: 0, x: -70 }}
+          initial={{ opacity: 0, x: -60 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
+
 
           <span className="inline-flex items-center gap-2 rounded-full bg-pink-100 px-5 py-2 text-sm font-semibold text-pink-700">
 
@@ -137,7 +137,7 @@ export default function Hero() {
 
         {/* RIGHT starts here */}
 
-                <motion.div
+        <motion.div
           initial={{ opacity: 0, x: 70 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -167,32 +167,46 @@ export default function Hero() {
                   Where Safety Meets Intelligence
                 </p>
 
-              </div>
+                <div className="mt-4 flex items-center gap-2">
+                  <span className="h-3 w-3 rounded-full bg-green-400 animate-pulse"></span>
 
+                  <span className="text-sm font-medium">
+                    Live Protection Active
+                  </span>
+                </div>
+
+              </div>
               {/* Phone Content */}
-              <div className="space-y-6 p-6">
+
+              <div className="space-y-3 p-5">
 
                 {/* Location */}
-                <div className="rounded-2xl bg-pink-50 p-5">
+                <div className="rounded-2xl bg-pink-50 p-4">
 
                   <p className="text-sm text-gray-500">
                     Current Location
                   </p>
 
-                  <div className="mt-2 flex items-center gap-2">
+                  <div className="mt-2 flex items-center justify-between">
 
-                    <MapPinned className="h-5 w-5 text-pink-600" />
+                    <div className="flex items-center gap-2">
+                      <MapPinned className="h-5 w-5 text-pink-600" />
 
-                    <h3 className="text-xl font-bold text-gray-900">
-                      Lucknow, India
-                    </h3>
+                      <h3 className="text-xl font-bold text-gray-900">
+                        Hazratganj, Lucknow
+                      </h3>
+                    </div>
+
+                    <span className="text-sm font-medium text-green-600">
+                      ● Safe Area
+                    </span>
 
                   </div>
 
                 </div>
 
                 {/* Risk */}
-                <div className="rounded-2xl bg-green-50 p-5">
+                <div className="rounded-2xl bg-green-50 p-4">
 
                   <p className="text-sm text-gray-500">
                     Risk Level
@@ -202,10 +216,23 @@ export default function Hero() {
                     LOW
                   </h2>
 
+                  <div className="mt-3 h-2 w-full rounded-full bg-green-100">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: "96%" }}
+                      transition={{ duration: 1.5 }}
+                      className="h-2 rounded-full bg-green-500"
+                    />
+                  </div>
+
+                  <p className="mt-2 text-sm font-medium text-green-600">
+                    Safety Score: 96%
+                  </p>
+
                 </div>
 
                 {/* Guardian */}
-                <div className="rounded-2xl bg-purple-50 p-5">
+                <div className="rounded-2xl bg-purple-50 p-4">
 
                   <p className="text-sm text-gray-500">
                     Guardian Status
@@ -218,57 +245,52 @@ export default function Hero() {
                 </div>
 
                 {/* Buttons */}
-                <button className="w-full rounded-2xl bg-red-600 py-5 text-lg font-bold text-white transition hover:bg-red-700">
+                <button className="w-full rounded-2xl bg-red-600 py-4 text-lg font-bold text-white transition hover:bg-red-700">
                   Emergency SOS
                 </button>
 
-                <button className="w-full rounded-2xl bg-gradient-to-r from-pink-600 to-purple-700 py-5 text-lg font-semibold text-white transition hover:scale-105">
-                  Start Safe Journey
-                </button>
-
               </div>
-
             </div>
 
-            {/* Floating Card 1 */}
-            <motion.div
-              animate={{ y: [-8, 8, -8] }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-              }}
-              className="absolute -left-24 top-16 rounded-2xl bg-white p-5 shadow-xl"
-            >
+              {/* Floating Card 1 */}
+              <motion.div
+                animate={{ y: [-8, 8, -8] }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                }}
+                className="absolute -left-24 top-16 rounded-2xl bg-white p-5 shadow-xl"
+              >
 
-              <p className="text-sm text-gray-500">
-                Safety Score
-              </p>
+                <p className="text-sm text-gray-500">
+                  Safety Score
+                </p>
 
-              <h3 className="mt-1 text-3xl font-bold text-green-600">
-                98%
-              </h3>
+                <h3 className="mt-1 text-3xl font-bold text-green-600">
+                  98%
+                </h3>
 
-            </motion.div>
+              </motion.div>
 
-            {/* Floating Card 2 */}
-            <motion.div
-              animate={{ y: [8, -8, 8] }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-              }}
-              className="absolute -right-20 bottom-24 rounded-2xl bg-white p-5 shadow-xl"
-            >
+              {/* Floating Card 2 */}
+              <motion.div
+                animate={{ y: [8, -8, 8] }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                }}
+                className="absolute -right-20 bottom-24 rounded-2xl bg-white p-5 shadow-xl"
+              >
 
-              <p className="text-sm text-gray-500">
-                Guardians
-              </p>
+                <p className="text-sm text-gray-500">
+                  Guardians
+                </p>
 
-              <h3 className="mt-1 text-2xl font-bold text-pink-600">
-                3 Active
-              </h3>
+                <h3 className="mt-1 text-2xl font-bold text-pink-600">
+                  3 Active
+                </h3>
 
-            </motion.div>
+              </motion.div>
 
           </motion.div>
 
